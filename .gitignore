@@ -2,6 +2,8 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+# Sortie de build de @astrojs/cloudflare 15 / cf (Build Output Spec).
+.cloudflare/
 .env
 # Secrets locaux de `wrangler dev` — dépôt mirroré en public.
 .dev.vars
