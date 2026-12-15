@@ -26,7 +26,7 @@ Beaucoup d'articles sont des **post-mortems** : une panne réelle, ce qu'elle a 
 | Langue | Français |
 | Fonctionnalités | Flux RSS, navigation par tags, sommaire collant, barre de progression de lecture, temps de lecture calculé |
 | Design | Hérité de pixelium.win (palette, polices, éléments terminal) |
-| CI/CD | GitHub Actions → `wrangler deploy` |
+| CI/CD | GitHub Actions → `cf deploy --prebuilt` |
 
 ## Structure
 
@@ -62,9 +62,9 @@ draft: false              # défaut false ; true = exclu du build
 
 ## Déploiement
 
-Push sur `main` → GitHub Actions → `wrangler deploy`.
+Push sur `main` → GitHub Actions → `npm run build` puis `cf deploy --prebuilt`.
 
-> ⚠️ **Le blog déploie depuis `dist/client/wrangler.json`**, contrairement au site qui utilise `dist/server/wrangler.json`. Un `npx wrangler deploy --dry-run` sans `-c` suffit ici — copier la commande du runbook du site échoue.
+La config du Worker est dans `cloudflare.config.ts` (CLI `cf`, depuis `@astrojs/cloudflare` 15 — `wrangler.toml` n'est plus lu, sa présence fait échouer le build). La sortie de build est dans `.cloudflare/output/v1/`, plus dans `dist/`. Vérifier sans rien envoyer : `npm run build && npx cf deploy --prebuilt --dry-run`.
 
 ## Licence
 
