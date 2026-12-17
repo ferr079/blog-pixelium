@@ -1,10 +1,11 @@
 ---
 import Article from '../layouts/Article.astro';
 import { getCollection, render } from 'astro:content';
+import { isPublished } from '../utils/published';
 import { getReadingTime } from '../utils/reading-time';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts', (p) => !p.data.draft))
+  const posts = (await getCollection('posts', isPublished))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   return posts.map((post, i) => ({
