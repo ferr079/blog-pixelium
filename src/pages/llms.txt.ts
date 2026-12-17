@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { isPublished } from '../utils/published';
 import type { APIContext } from 'astro';
 
 /**
@@ -15,7 +16,7 @@ import type { APIContext } from 'astro';
  */
 export async function GET(context: APIContext) {
   const site = context.site!.href.replace(/\/$/, '');
-  const posts = (await getCollection('posts', (p) => !p.data.draft))
+  const posts = (await getCollection('posts', isPublished))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   const articles = posts

@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { isPublished } from '../../utils/published';
 
-const posts = await getCollection('posts', (p) => !p.data.draft);
+const posts = await getCollection('posts', isPublished);
 const tagCounts = new Map<string, number>();
 posts.forEach((p) => p.data.tags.forEach((t) => tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1)));
 const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);

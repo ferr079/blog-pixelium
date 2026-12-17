@@ -3,6 +3,11 @@ name: Deploy to Cloudflare Workers
 on:
   push:
     branches: [main]
+  # Rebuild quotidien : publie les articles programmés (date future → visibles le
+  # jour J, blog-pixelium#4) et rafraîchit le build comme celui du site.
+  schedule:
+    - cron: '0 5 * * *' # 05:00 UTC
+  workflow_dispatch: {}
 
 concurrency:
   group: deploy

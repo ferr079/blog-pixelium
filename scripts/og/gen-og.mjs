@@ -140,6 +140,9 @@ for (const file of files) {
     continue;
   }
   if (data.draft === true) { skipped++; continue; }
+  // Article programmé (date future) : pas de carte avant publication, sinon
+  // /og/posts/<slug>.png révèle le titre (même règle que src/utils/published.ts).
+  if (data.date && new Date(data.date).getTime() > Date.now()) { skipped++; continue; }
 
   const date = data.date
     ? new Date(data.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })
